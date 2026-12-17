@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "build": "vite build && electron-builder",
-    "build:mac": "vite build && electron-builder --mac --x64 --arm64 --publish never",
-    "build:win": "vite build && electron-builder --win --x64 --publish never",
+    "build:mac": "vite build && electron-builder --mac zip --arm64 --publish never",
+    "build:win": "vite build && electron-builder --win portable --x64 --publish never",
     "build:web": "vite build",
     "test": "vitest run"
   },
@@ -32,28 +32,29 @@
   "build": {
     "appId": "com.excludetool.desktop",
     "productName": "Exclude Tool",
+    "asar": true,
+    "compression": "maximum",
     "files": [
       "dist/**/*",
       "electron/**/*",
       "package.json"
     ],
+    "npmRebuild": false,
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
     "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ]
+      "target": ["zip"],
+      "identity": null,
+      "hardenedRuntime": false
     },
     "win": {
-      "target": [
-        "nsis"
-      ]
+      "target": ["portable"]
     }
   },
   "allowScripts": {
-    "electron@33.4.11": true,
+    "electron@45.8.1": true,
     "esbuild@0.25.12": true,
     "esbuild@0.21.5": true
   },
