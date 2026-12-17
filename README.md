@@ -9,6 +9,15 @@ A local desktop utility for matching CSV/Excel files and converting delimited te
 - Convert a column to delimited text and back, with a custom separator and per-value prefix/suffix.
 - Import CSV, XLS, and XLSX; export matching results as CSV or XLSX.
 
+## Download for macOS and Windows
+
+Download the tested builds from GitHub Actions:
+
+- [Windows portable build (ZIP)](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621/artifacts/17154027115)
+- [macOS Apple Silicon build (ZIP)](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621/artifacts/17155578625)
+
+These are public GitHub Actions artifacts from successful build run [#5](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621). Each downloaded artifact is a ZIP archive; extract it before running the app. The macOS build targets Apple Silicon (arm64). The builds are unsigned and may show an operating-system security prompt.
+
 ## Development
 
 Requires Node.js 20 or newer.
@@ -25,8 +34,4 @@ npm test
 npm run build
 ```
 
-Electron Builder creates a macOS DMG/ZIP or Windows NSIS installer on the corresponding platform. Cross-platform builds may need platform-specific signing and packaging configuration.
-
-## Download CI builds
-
-Every push to `main` runs the test suite and builds desktop installers. Open the repository's **Actions** tab, select the latest **Build desktop installers** run, and download the `ExcludeTool-macOS` or `ExcludeTool-Windows` artifact. These CI artifacts are unsigned; distributing installers publicly requires code signing and notarization credentials.
+Electron Builder creates platform-specific desktop packages.
