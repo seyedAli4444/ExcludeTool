@@ -11,8 +11,8 @@ A local desktop utility for matching CSV/Excel files and converting delimited te
 
 ## Download for macOS and Windows
 
-- [Windows x64 portable app](https://github.com/seyedAli4444/ExcludeTool/releases/download/v0.1.0/Exclude%20Tool-0.1.0-x64.exe)
-- [macOS Apple Silicon ZIP](https://github.com/seyedAli4444/ExcludeTool/releases/download/v0.1.0/Exclude%20Tool-0.1.0-arm64.zip)
+- [Windows x64 portable app](https://github.com/seyedAli4444/ExcludeTool/releases/download/v0.1.0/Exclude.Tool-0.1.0-x64.exe)
+- [macOS Apple Silicon ZIP](https://github.com/seyedAli4444/ExcludeTool/releases/download/v0.1.0/Exclude.Tool-0.1.0-arm64.zip)
 
 See all release details on the [GitHub Releases page](https://github.com/seyedAli4444/ExcludeTool/releases/latest). The macOS build targets Apple Silicon (arm64). These builds are unsigned and may show an operating-system security prompt.
 
