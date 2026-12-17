@@ -1,4 +1,13 @@
+import Papa from 'papaparse';
+
 export const supported = ['.csv', '.xlsx', '.xls'];
+
+export function parseCsvData(text) {
+  const parsed = Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy', dynamicTyping: false });
+  const issue = parsed.errors.find(error => error.code !== 'UndetectableDelimiter');
+  if (issue) throw new Error(issue.message);
+  return { headers: parsed.meta.fields || [], rows: parsed.data };
+}
 
 export function normalize(value, trim = true, caseSensitive = true) {
   let result = value == null ? '' : String(value);

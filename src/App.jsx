@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
 import { ArrowLeftRight, Check, ChevronDown, CircleHelp, FileSpreadsheet, Files, ListFilter, Minus, Plus, Sparkles, Upload, X } from 'lucide-react';
-import { commonRows, delimit, excludeRows, supported, undelimit } from './core';
+import { commonRows, delimit, excludeRows, parseCsvData, supported, undelimit } from './core';
 
 const emptySheet = { name: '', headers: [], rows: [], fileName: '' };
 
@@ -11,10 +11,8 @@ async function readFile(file) {
   if (!supported.includes(ext)) throw new Error(`فرمت ${ext} پشتیبانی نمی‌شود.`);
   if (ext === '.csv') {
     const text = await file.text();
-    const result = Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy', dynamicTyping: false });
-    if (result.errors.length) throw new Error(result.errors[0].message);
-    const headers = result.meta.fields || [];
-    return { name: 'CSV', headers, rows: result.data, fileName: file.name };
+    const { headers, rows } = parseCsvData(text);
+    return { name: 'CSV', headers, rows, fileName: file.name };
   }
   const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
   const name = workbook.SheetNames[0];
