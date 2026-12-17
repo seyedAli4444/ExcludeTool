@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "build": "vite build && electron-builder",
-    "build:mac": "vite build && electron-builder --mac zip --arm64 --publish never --config.electronDist=node_modules/electron/dist",
+    "build:mac": "vite build && electron-builder --mac zip --arm64 --publish never",
     "build:win": "vite build && electron-builder --win portable --x64 --publish never",
     "build:web": "vite build",
     "test": "vitest run"
@@ -45,12 +45,16 @@
       "output": "release"
     },
     "mac": {
-      "target": ["zip"],
+      "target": [
+        "zip"
+      ],
       "identity": null,
       "hardenedRuntime": false
     },
     "win": {
-      "target": ["portable"]
+      "target": [
+        "portable"
+      ]
     }
   },
   "allowScripts": {
