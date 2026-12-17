@@ -11,12 +11,10 @@ A local desktop utility for matching CSV/Excel files and converting delimited te
 
 ## Download for macOS and Windows
 
-Download the tested builds from GitHub Actions:
+- [Windows portable build (ZIP)](https://nightly.link/seyedAli4444/ExcludeTool/suites/50135500621/artifacts/17154027115)
+- [macOS Apple Silicon build (ZIP)](https://nightly.link/seyedAli4444/ExcludeTool/suites/50135500621/artifacts/17155578625)
 
-- [Windows portable build (ZIP)](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621/artifacts/17154027115)
-- [macOS Apple Silicon build (ZIP)](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621/artifacts/17155578625)
-
-These are public GitHub Actions artifacts from successful build run [#5](https://github.com/seyedAli4444/ExcludeTool/actions/runs/50135500621). Each downloaded artifact is a ZIP archive; extract it before running the app. The macOS build targets Apple Silicon (arm64). The builds are unsigned and may show an operating-system security prompt.
+These links provide public downloads of the successful GitHub Actions build #5. Extract the downloaded ZIP before running the app. The macOS build targets Apple Silicon (arm64). The builds are unsigned and may show an operating-system security prompt.
 
 ## Development
 
