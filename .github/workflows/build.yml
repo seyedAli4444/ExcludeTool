@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   macos:
     runs-on: macos-15-intel
@@ -41,3 +44,25 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
           retention-days: 30
+
+  publish-release:
+    if: github.ref == 'refs/heads/main'
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Exclude Tool v0.1.0
+          body: |
+            Portable desktop builds for macOS Apple Silicon and Windows x64.
+
+            These builds are unsigned. macOS may require opening the app through Finder's Open option.
+          files: |
+            release/ExcludeTool-macOS/*
+            release/ExcludeTool-Windows/*
+          fail_on_unmatched_files: true
+          make_latest: true
