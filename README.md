@@ -2,6 +2,12 @@
 
 A local desktop utility for matching CSV/Excel files and converting delimited text. File processing happens in the app on the user's device.
 
+## دانلود آخرین نسخه · ۱.۲.۰
+
+- [دانلود برای مک‌های Apple Silicon (ARM64)](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-arm64.zip)
+- [دانلود برای ویندوز (x64)](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-x64.exe)
+- [مشاهدهٔ صفحهٔ آخرین انتشار](https://github.com/seyedAli4444/ExcludeTool/releases/latest)
+
 ## Features
 
 - Exclude values found in one or more secondary files from a master file.
@@ -10,12 +16,7 @@ A local desktop utility for matching CSV/Excel files and converting delimited te
 - Split a CSV, XLS, or XLSX file by number of parts or rows per part, keeping column headers and automatically naming each part. Excel splitting uses the first sheet.
 - Import CSV, XLS, and XLSX; export matching results as CSV or XLSX.
 
-## Download for macOS and Windows
-
-- [Windows x64 portable app](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-x64.exe)
-- [macOS Apple Silicon ZIP](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-arm64.zip)
-
-See all release details on the [GitHub Releases page](https://github.com/seyedAli4444/ExcludeTool/releases/latest). The macOS build targets Apple Silicon (arm64). These builds are unsigned and may show an operating-system security prompt.
+نسخهٔ مک برای Apple Silicon (arm64) ساخته شده است. این برنامه‌ها امضای اپل ندارند و macOS ممکن است هنگام باز کردن هشدار امنیتی نمایش دهد.
 
 ## Development
 
