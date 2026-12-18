@@ -2,7 +2,7 @@
 
 A local desktop utility for matching CSV/Excel files and converting delimited text. File processing happens in the app on the user's device.
 
-## دانلود آخرین نسخه · ۱.۲.۰
+##Download the Latest version
 
 - [دانلود برای مک‌های Apple Silicon (ARM64)](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-arm64.zip)
 - [دانلود برای ویندوز (x64)](https://github.com/seyedAli4444/ExcludeTool/releases/download/v1.2.0/Exclude.Tool-1.2.0-x64.exe)
@@ -16,8 +16,11 @@ A local desktop utility for matching CSV/Excel files and converting delimited te
 - Split a CSV, XLS, or XLSX file by number of parts or rows per part, keeping column headers and automatically naming each part. Excel splitting uses the first sheet.
 - Import CSV, XLS, and XLSX; export matching results as CSV or XLSX.
 
-نسخهٔ مک برای Apple Silicon (arm64) ساخته شده است. این برنامه‌ها امضای اپل ندارند و macOS ممکن است هنگام باز کردن هشدار امنیتی نمایش دهد.
-
+نسخهٔ مک برای Apple Silicon (arm64) ساخته شده است. این برنامه‌ها امضای اپل ندارند وmacOS ممکن است هنگام باز کردن هشدار امنیتی نمایش دهد.
+در صورت ارور دستور زیر رو در ترمینال اجرا کن: 
+```sh
+xattr -dr com.apple.quarantine "/Applications/Exclude Tool.app"
+```
 ## Development
 
 Requires Node.js 20 or newer.
