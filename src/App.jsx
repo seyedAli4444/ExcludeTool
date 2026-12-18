@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
 import { ArrowLeftRight, Check, ChevronDown, CircleHelp, FileSpreadsheet, Files, ListFilter, Minus, Plus, Sparkles, Upload, X } from 'lucide-react';
+import { readSplitFile, splitRows, createSplitFiles } from './split';
 import { commonRows, delimit, excludeRows, parseCsvData, supported, undelimit } from './core';
 
 const emptySheet = { name: '', headers: [], rows: [], fileName: '' };
@@ -36,6 +37,11 @@ function Select({ value, onChange, options, placeholder }) {
 }
 
 export default function App() {
+  const [splitSheet, setSplitSheet] = useState(null);
+  const [splitMode, setSplitMode] = useState('parts');
+  const [splitAmount, setSplitAmount] = useState('');
+  const [splitError, setSplitError] = useState('');
+  const [savingParts, setSavingParts] = useState(false);
   const [mode, setMode] = useState('exclude');
   const [masterFile, setMasterFile] = useState(null);
   const [childFiles, setChildFiles] = useState([]);
@@ -102,18 +108,45 @@ export default function App() {
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = filename; link.click(); URL.revokeObjectURL(link.href);
   }
 
+  async function loadSplit(files) {
+    setSplitSheet(null); setSplitError('');
+    if (!files[0]) return;
+    try { setSplitSheet(await readSplitFile(files[0])); } catch (e) { setSplitError(e.message); }
+  }
+  async function saveParts() {
+    setSplitError('');
+    try {
+      if (!window.desktop?.saveParts) throw new Error('ذخیره گروهی فقط در برنامه دسکتاپ در دسترس است.');
+      setSavingParts(true);
+      const files = createSplitFiles(splitSheet, splitMode, Number(splitAmount));
+      const saved = await window.desktop.saveParts(files);
+      if (!saved.canceled) setNotice(`${saved.count.toLocaleString('fa-IR')} فایل ذخیره شد.`);
+    } catch (e) { setSplitError(e.message); } finally { setSavingParts(false); }
+  }
+  let splitPreview = '';
+  if (splitSheet && splitAmount) {
+    try { const parts = splitRows(splitSheet.rows, splitMode, Number(splitAmount)); splitPreview = `${parts.length.toLocaleString('fa-IR')} فایل ساخته می‌شود؛ تعداد ردیف‌ها: ${parts.map(p => p.length.toLocaleString('fa-IR')).join('، ')}`; } catch {}
+  }
+
   return <div className="app-shell">
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark"><ListFilter size={20} /></span><span><b>اکسکلود تول</b><small>ابزار هوشمند داده</small></span></div>
       <div className="nav-caption">ابزارها</div>
-      <button className={`nav-item ${mode !== 'delimiter' ? 'active' : ''}`} onClick={() => setMode('exclude')}><Files size={18} />تطبیق فایل‌ها</button>
+      <button className={`nav-item ${['exclude', 'common'].includes(mode) ? 'active' : ''}`} onClick={() => setMode('exclude')}><Files size={18} />تطبیق فایل‌ها</button>
       <button className={`nav-item ${mode === 'delimiter' ? 'active' : ''}`} onClick={() => setMode('delimiter')}><ArrowLeftRight size={18} />تبدیل جداکننده</button>
-      <div className="sidebar-bottom"><div className="privacy-card"><span className="privacy-dot"/><div><b>پردازش محلی</b><small>فایل‌های شما از دستگاه خارج نمی‌شوند.</small></div></div><span className="version">نسخه ۰.۱.۰</span></div>
+      <button className={`nav-item ${mode === 'split' ? 'active' : ''}`} onClick={() => setMode('split')}><Files size={18} />تقسیم فایل</button>
+      <div className="sidebar-bottom"><div className="privacy-card"><span className="privacy-dot"/><div><b>پردازش محلی</b><small>فایل‌های شما از دستگاه خارج نمی‌شوند.</small></div></div><span className="version">نسخه ۱.۲</span></div>
     </aside>
     <main className="main-area">
-      <header className="topbar"><div className="breadcrumb">ابزارها <span>/</span> {mode === 'delimiter' ? 'تبدیل جداکننده' : 'تطبیق فایل‌ها'}</div><button className="help-button" title="راهنما"><CircleHelp size={18} /></button></header>
+      <header className="topbar"><div className="breadcrumb">ابزارها <span>/</span> {mode === 'delimiter' ? 'تبدیل جداکننده' : mode === 'split' ? 'تقسیم فایل' : 'تطبیق فایل‌ها'}</div><button className="help-button" title="راهنما"><CircleHelp size={18} /></button></header>
       <div className="content">
-        {mode === 'delimiter' ? <>
+        {mode === 'split' ? <>
+          <div className="page-heading"><div><div className="eyebrow">کار با فایل‌های داده</div><h1>تقسیم فایل</h1><p>فایل را بر اساس تعداد قسمت‌ها یا تعداد ردیف هر قسمت تقسیم کنید.</p></div><span className="heading-icon"><Files size={22}/></span></div>
+          <section className="panel"><div className="section-title"><span className="step-number">۱</span><div><h2>انتخاب فایل</h2><p>برگهٔ اول فایل Excel یا فایل CSV پردازش می‌شود.</p></div></div><FileDrop label={splitSheet?.fileName || 'انتخاب فایل'} hint="CSV، XLS یا XLSX" files={splitSheet ? [splitSheet] : []} onFiles={loadSplit}/>{splitSheet && <div className="loaded-meta"><FileSpreadsheet size={15}/>{splitSheet.rows.length.toLocaleString('fa-IR')} ردیف داده</div>}</section>
+          <section className="panel"><div className="section-title"><span className="step-number">۲</span><div><h2>روش تقسیم</h2><p>عنوان ستون‌ها در همهٔ فایل‌ها تکرار می‌شود.</p></div></div><div className="segmented"><button className={splitMode === 'parts' ? 'selected' : ''} onClick={() => setSplitMode('parts')}>تعداد فایل‌ها</button><button className={splitMode === 'rows' ? 'selected' : ''} onClick={() => setSplitMode('rows')}>تعداد ردیف هر فایل</button></div><label className="field"><span>{splitMode === 'parts' ? 'تعداد فایل‌های خروجی' : 'تعداد ردیف در هر فایل'}</span><input type="number" min="1" step="1" value={splitAmount} onChange={e => setSplitAmount(e.target.value)} placeholder="مثلاً ۵" /></label><div className="loaded-meta">{splitPreview || (splitMode === 'parts' ? 'ردیف‌های باقی‌مانده به فایل آخر اضافه می‌شوند.' : 'فایل آخر ممکن است ردیف کمتری داشته باشد.')}</div></section>
+          {splitError && <div className="alert error"><X size={16}/>{splitError}</div>}
+          <div className="run-row"><span>نام فایل‌ها به‌صورت نام اصلی و شمارهٔ قسمت ساخته می‌شود.</span><button className="primary-button run-button" disabled={!splitSheet || !splitAmount || savingParts} onClick={saveParts}>انتخاب پوشه و ذخیره</button></div>
+        </> : mode === 'delimiter' ? <>
           <div className="page-heading"><div><div className="eyebrow">ابزار تبدیل متن</div><h1>تبدیل جداکننده</h1><p>مقادیر ستونی را به یک خط تبدیل کنید یا دوباره به ستون برگردانید.</p></div><span className="heading-icon"><ArrowLeftRight size={22}/></span></div>
           <section className="panel delimiter-panel">
             <div className="segmented"><button className={delimiterMode === 'delimit' ? 'selected' : ''} onClick={() => setDelimiterMode('delimit')}>ستون به متن</button><button className={delimiterMode === 'undelimit' ? 'selected' : ''} onClick={() => setDelimiterMode('undelimit')}>متن به ستون</button></div>
